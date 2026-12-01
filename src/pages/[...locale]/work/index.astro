@@ -14,6 +14,7 @@ import GoLink from '../../../components/primitives/GoLink.astro';
 import SectionHeader from '../../../components/shell/SectionHeader.astro';
 import ReelVaja from '../../../components/showcase/ReelVaja.astro';
 import ReelZ80 from '../../../components/showcase/ReelZ80.astro';
+import ReelSpectrum from '../../../components/showcase/ReelSpectrum.astro';
 import ReelOSS from '../../../components/showcase/ReelOSS.astro';
 import ReelMSU from '../../../components/showcase/ReelMSU.astro';
 import ReelCombo from '../../../components/showcase/ReelCombo.astro';
@@ -32,7 +33,7 @@ const T = { en: 'Work', th: 'ผลงาน', ja: '作品' };
 
 // one panel component per showcase work (src/components/showcase/); the order is SHOWCASE in src/lib/site.ts
 const PANELS = {
-  vaja: ReelVaja, z80: ReelZ80, oss: ReelOSS, msu: ReelMSU, combo: ReelCombo, whipui: ReelWhipUI, yasm: ReelYASM, z80prep: ReelPrep, drawing: ReelDrawing
+  vaja: ReelVaja, z80: ReelZ80, spectrum: ReelSpectrum, oss: ReelOSS, msu: ReelMSU, combo: ReelCombo, whipui: ReelWhipUI, yasm: ReelYASM, z80prep: ReelPrep, drawing: ReelDrawing
 } satisfies Record<ShowcaseId, unknown>;
 const INDEX = await Promise.all(SHOWCASE.map(async (id, i) => {
   const w = await work(id), d = w.data;
@@ -56,7 +57,7 @@ const making = await Promise.all([
 }));
 const w = (m: ImageMetadata, list: number[]) => list.filter((x) => x <= m.width).concat(m.width < list[0] ? [m.width] : []);
 ---
-<PageShell title={tx(T, lang)} nav="work" description="Journey of Vaja, Z80 Workspace, open-source fixes, the MSU hackathon win and more.">
+<PageShell title={tx(T, lang)} nav="work" description="Journey of Vaja, Z80 Workspace, the STM32 Sound Spectrum Meter, open-source fixes and more.">
   <div class="wrap">
     <header class="wk-top" data-mark={tx(T, lang)}>
       <h1 class="disp wk-t" data-mark-trigger>{tx(T, lang)}<span class="wk-count num">[{String(SHOWCASE.length).padStart(2, '0')}]</span></h1>

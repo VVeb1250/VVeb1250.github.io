@@ -1,0 +1,21 @@
+title: Sound Spectrum Meter
+cat: hw
+year: 2026
+date: "2026-10"
+type: EMBEDDED AUDIO · STM32
+status: COMPLETED
+page: true
+line:
+  en: A four-band sound meter on an STM32 board. I wrote the firmware and optional PC viewer for our two-person project.
+  th: มิเตอร์เสียง 4 ย่านบนบอร์ด STM32 ผมเขียน firmware และ PC viewer สำหรับโปรเจกต์ที่ทำกัน 2 คน
+  ja: STM32基板で動く4帯域のサウンドメーター。2人のチームで、ファームウェアとPCビューアーのコードを担当しました。
+fact:
+  en: Four independent LED bands · runs without a PC
+  th: LED 4 ย่านแยกกัน · ทำงานได้โดยไม่ต้องต่อ PC
+  ja: 独立した4帯域のLED表示 · PCなしで動作
+meta:
+  - { k: team, v: { en: 2 people, th: 2 คน, ja: 2人 } }
+  - { k: role, v: { en: Firmware + PC viewer code, th: โค้ด firmware + PC viewer, ja: ファームウェアとPCビューアーのコード } }
+  - { k: stack, v: STM32F411RE · C · Python · ADC/DMA · PWM }
+tags: [coursework, team]
+sources: ["portfolio-facts §9", "STM32CubeIDE/project2 README and source", "Sound spectrum meter presentation DAHXgUbDJCU"]

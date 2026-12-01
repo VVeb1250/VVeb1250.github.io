@@ -37,6 +37,7 @@ import Trace from '../components/blocks/Trace.astro';
 import CodeExcerpt from '../components/blocks/CodeExcerpt.astro';
 import SplitScroll from '../components/blocks/SplitScroll.astro';
 import ProjectHeader from '../components/project/ProjectHeader.astro';
+import SpectrumSignal from '../components/project/SpectrumSignal.astro';
 import ProjectContext from '../components/project/ProjectContext.astro';
 import Section from '../components/shell/Section.astro';
 import SectionHeader from '../components/shell/SectionHeader.astro';
@@ -57,6 +58,6 @@ export const storyComponents = {
   CategoryTick, CopyText, Counter, Draft, EvidenceLink, ExternalLink, GoLink, Mark, MetaLine, MetaList, Quote, RoleTag, StatusTag, Callout,
   MediaFrame, ImageCaption, VideoEmbed, Figure, FrameStepper, BeforeAfter, Stage, Plate,
   AttributionBlock, ContributionBlock, ConstraintBlock, OutcomeBlock, ProcessLine, Timeline, Retrospective, ClaimLedger, Trace, CodeExcerpt, SplitScroll,
-  ProjectHeader, ProjectContext, Section, SectionHeader, PhotoCard, IsoObject, SketchReveal, PRCard, RefBoard, FallbackNotice,
+  ProjectHeader, SpectrumSignal, ProjectContext, Section, SectionHeader, PhotoCard, IsoObject, SketchReveal, PRCard, RefBoard, FallbackNotice,
   Readout, FlowDiagram, ScrubFrames, Inspector, ScrollStepper, ComboEntries
 };

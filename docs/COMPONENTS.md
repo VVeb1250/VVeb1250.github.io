@@ -14,9 +14,9 @@
 - **Media** — [BeforeAfter](#beforeafter), [Figure](#figure), [FlowDiagram](#flowdiagram), [FrameStepper](#framestepper), [ImageCaption](#imagecaption), [IsoObject](#isoobject), [MediaFrame](#mediaframe), [ObjectReveal](#objectreveal), [PhotoCard](#photocard), [Pictogram](#pictogram), [Plate](#plate), [PortraitSwap](#portraitswap), [ScrubFrames](#scrubframes), [SketchReveal](#sketchreveal), [Stage](#stage), [VideoEmbed](#videoembed), [WorkObject](#workobject)
 - **Blocks** — [AttributionBlock](#attributionblock), [ClaimLedger](#claimledger), [CodeExcerpt](#codeexcerpt), [ConstraintBlock](#constraintblock), [ContributionBlock](#contributionblock), [HorizontalStrip](#horizontalstrip), [Inspector](#inspector), [OutcomeBlock](#outcomeblock), [ProcessLine](#processline), [Retrospective](#retrospective), [ScrollStepper](#scrollstepper), [SplitScroll](#splitscroll), [Timeline](#timeline), [Trace](#trace)
 - **Lists** — [ArchiveList](#archivelist), [ArchiveRow](#archiverow), [EvidenceRow](#evidencerow), [LabItem](#labitem), [MilestoneItem](#milestoneitem), [RelatedWork](#relatedwork), [TimelineList](#timelinelist), [TimelineRow](#timelinerow), [TrailRow](#trailrow)
-- **Project page** — [NextWork](#nextwork), [PRCard](#prcard), [ProjectContext](#projectcontext), [ProjectHeader](#projectheader), [RefBoard](#refboard), [WorkNav](#worknav)
+- **Project page** — [NextWork](#nextwork), [PRCard](#prcard), [ProjectContext](#projectcontext), [ProjectHeader](#projectheader), [RefBoard](#refboard), [SpectrumSignal](#spectrumsignal), [WorkNav](#worknav)
 - **Home compositions** — [ContactCard](#contactcard), [HomeCover](#homecover), [IntroHero](#introhero), [NowBar](#nowbar), [OSSFeature](#ossfeature), [PatternLines](#patternlines), [SelectedWork](#selectedwork), [VajaFeature](#vajafeature), [Z80Feature](#z80feature)
-- **Work showcase** — [WorkReel](#workreel), [ComboEntries](#comboentries), [ReelCombo](#reelcombo), [ReelDrawing](#reeldrawing), [ReelMemory](#reelmemory), [ReelMSU](#reelmsu), [ReelOSS](#reeloss), [ReelPanel](#reelpanel), [ReelPrep](#reelprep), [ReelVaja](#reelvaja), [ReelWhipUI](#reelwhipui), [ReelYASM](#reelyasm), [ReelZ80](#reelz80)
+- **Work showcase** — [WorkReel](#workreel), [ComboEntries](#comboentries), [ReelCombo](#reelcombo), [ReelDrawing](#reeldrawing), [ReelMemory](#reelmemory), [ReelMSU](#reelmsu), [ReelOSS](#reeloss), [ReelPanel](#reelpanel), [ReelPrep](#reelprep), [ReelSpectrum](#reelspectrum), [ReelVaja](#reelvaja), [ReelWhipUI](#reelwhipui), [ReelYASM](#reelyasm), [ReelZ80](#reelz80)
 
 ---
 
@@ -1605,6 +1605,20 @@ The opening of a contribution story: the references themselves, very large (#102
 ]} />
 ```
 
+### SpectrumSignal
+
+`src/components/project/SpectrumSignal.astro`
+
+A functional map of the Sound Spectrum Meter's four filter and LED bands, with their actual frequency labels and signal path.
+
+- **Use:** On the Spectrum work page and Work reel.
+- **Avoid:** Treating the colored lines as measured levels or a live reading; they only mark the configured band ranges.
+- **Behavior:** Static and responsive. Text and rule colors follow the site's light and dark contexts.
+
+```astro
+<SpectrumSignal />
+```
+
 ### WorkNav
 
 `src/components/project/WorkNav.astro`
@@ -1951,6 +1965,20 @@ z80-exam-prep on the Work reel: the lessons page itself.
 
 ```astro
 <ReelPrep />
+```
+
+### ReelSpectrum
+
+`src/components/showcase/ReelSpectrum.astro`
+
+The Spectrum Meter reel panel uses a functional frequency map instead of invented measurements.
+
+- **Use:** Once inside WorkReel.
+- **Avoid:** Adding fake levels, waveform data, or a generic dashboard skin.
+- **Behavior:** The shared ReelPanel handles opening the project and hover aim.
+
+```astro
+<ReelSpectrum />
 ```
 
 ### ReelVaja

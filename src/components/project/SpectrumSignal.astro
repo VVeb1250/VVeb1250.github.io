@@ -1,0 +1,53 @@
+---
+/**
+ * @component SpectrumSignal
+ * @group project
+ * @summary A functional map of the Sound Spectrum Meter's four filter and LED bands, with their actual frequency labels and signal path.
+ * @use On the Spectrum work page and Work reel.
+ * @avoid Treating the colored lines as measured levels or a live reading; they only mark the configured band ranges.
+ * @behavior Static and responsive. Text and rule colors follow the site's light and dark contexts.
+ * @example
+ * <SpectrumSignal />
+ */
+import { langOf, tx } from '../../lib/i18n';
+const lang = langOf(Astro.url);
+const bands = [
+  { key: '01', name: { en: 'Bass', th: 'เบส', ja: '低音' }, range: '60–250 Hz', color: '#2675c4', from: '0%', to: '29%' },
+  { key: '02', name: { en: 'Low mid', th: 'ย่านเสียงพูด', ja: '低中音' }, range: '250–1k Hz', color: '#cf4652', from: '29%', to: '52%' },
+  { key: '03', name: { en: 'Mid', th: 'กลาง', ja: '中音' }, range: '1–4 kHz', color: '#bc8b08', from: '52%', to: '75%' },
+  { key: '04', name: { en: 'High', th: 'แหลม', ja: '高音' }, range: '4–12 kHz', color: '#238d65', from: '75%', to: '100%' }
+];
+---
+<div class="signal" aria-label={tx({ en: 'Four sound frequency bands from 60 Hz to 12 kHz', th: 'ย่านเสียง 4 ช่วงจาก 60 Hz ถึง 12 kHz', ja: '60 Hzから12 kHzまでの4つの音域' }, lang)}>
+  <div class="signal-head"><span>STM32F411RE / SOUND METER</span><span>01—04 / LED OUTPUT</span></div>
+  <div class="signal-body">
+    <div class="meter-core"><span class="core-dot"></span><span>MIC <b>→</b> ADC / DMA <b>→</b> 4 FILTERS <b>→</b> PWM LED</span></div>
+    <ol class="bands">
+      {bands.map((b) => <li style={`--band:${b.color};--from:${b.from};--to:${b.to}`}>
+        <span class="band-n">{b.key}</span><span class="band-name">{tx(b.name, lang)}</span>
+        <span class="band-line" aria-hidden="true"><i></i></span><span class="band-range">{b.range}</span><span class="band-led" aria-hidden="true"></span>
+      </li>)}
+    </ol>
+    <div class="scale"><span>60 Hz</span><span>250</span><span>1k</span><span>4k</span><span>12 kHz</span></div>
+  </div>
+  <div class="signal-foot"><span>FOUR INDEPENDENT BANDS</span><span>PC VIEWER / OPTIONAL</span></div>
+</div>
+<style>
+  .signal { --paper: var(--surface); background:var(--paper); border:1px solid var(--rule); color:var(--ink); width:100%; overflow:hidden; }
+  .signal-head,.signal-foot { display:flex; justify-content:space-between; gap:12px; padding:10px 16px; font:600 10px/1.3 var(--f-mono); letter-spacing:.08em; color:var(--ink3); }
+  .signal-head { border-bottom:1px solid var(--rule); }
+  .signal-foot { border-top:1px solid var(--rule); }
+  .signal-body { padding:clamp(16px,3vw,40px); }
+  .meter-core { display:flex; gap:12px; align-items:center; margin-bottom:clamp(22px,4vw,52px); font:600 clamp(10px,1vw,13px)/1.4 var(--f-mono); letter-spacing:.05em; color:var(--ink2); }
+  .meter-core b { color:var(--ctxs); padding-inline:3px; }
+  .core-dot { width:10px;height:10px;border-radius:50%;background:var(--ctxs);box-shadow:0 0 0 5px var(--ctxp);flex:none; }
+  .bands { list-style:none; border-top:1px solid var(--rule); }
+  .bands li { display:grid; grid-template-columns:26px minmax(65px,.4fr) minmax(80px,1fr) minmax(72px,.33fr) 12px; align-items:center; gap:clamp(7px,1vw,16px); padding:clamp(13px,1.5vw,22px) 0; border-bottom:1px solid var(--rule); }
+  .band-n,.band-range { font:500 clamp(10px,.95vw,13px)/1.3 var(--f-mono); color:var(--ink2); white-space:nowrap; }
+  .band-name { font:600 clamp(15px,1.5vw,23px)/1.1 var(--f-disp); }
+  .band-line { position:relative; height:2px; background:var(--rule); }
+  .band-line i { position:absolute; left:var(--from); width:calc(var(--to) - var(--from)); height:3px; background:var(--band); top:-1px; }
+  .band-led { width:10px;height:10px;border-radius:50%;background:var(--band);box-shadow:0 0 0 4px color-mix(in srgb,var(--band) 18%,transparent); }
+  .scale { display:flex; justify-content:space-between; padding:9px 85px 0 calc(26px + min(16px,1vw) + 65px + min(16px,1vw)); font:500 10px/1.2 var(--f-mono); color:var(--ink3); }
+  @media(max-width:560px) { .signal-head,.signal-foot { font-size:8px; padding:8px 10px; } .signal-body { padding:15px; } .bands li { grid-template-columns:20px minmax(58px,.5fr) minmax(45px,1fr) 72px 8px; gap:5px; } .band-name { font-size:14px; } .band-n,.band-range { font-size:9px; } .scale { padding-left:85px; padding-right:73px; font-size:8px; } }
+</style>

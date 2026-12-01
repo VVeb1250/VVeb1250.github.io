@@ -1,0 +1,41 @@
+---
+work: spectrum
+recipe: free
+summary: "A four-band STM32 sound meter: analog microphone to ADC/DMA, filters and independent LEDs, with an optional PC diagnostic viewer."
+---
+
+import '../../../styles/stories/spectrum.css';
+
+<ProjectHeader work="spectrum" layout="split" roles={['Firmware code', 'PC viewer code']}>
+  <SpectrumSignal slot="media" />
+</ProjectHeader>
+
+<div class="sp-intro">
+  <div>
+    <p class="sp-kicker">THE OBJECT</p>
+    <h2>Sound becomes four lights.</h2>
+  </div>
+  <p>The analog microphone feeds the STM32F411RE. A timer triggers ADC samples at 32 kHz; DMA delivers them in 256-sample blocks. Four independent filter paths estimate energy across the ranges above, and PWM drives the LEDs. The board runs the meter without a computer.</p>
+</div>
+
+<div class="sp-modes">
+  <div><span>01 / READ</span><h3>Analog</h3><p>Brightness follows each band's level above the room's calibrated noise floor.</p></div>
+  <div><span>02 / DECIDE</span><h3>Threshold</h3><p>Each LED switches on when its band passes the adjustable threshold.</p></div>
+  <div><span>03 / INSPECT</span><h3>PC viewer</h3><p>An optional Python viewer reads board diagnostics over serial and shows the spectrum, waterfall and meter state.</p></div>
+</div>
+
+## Why the bands can light together
+
+The labels name frequency ranges, not sound classes. A voice or a clap can have energy in more than one range, and the Butterworth filters roll off gradually at the boundaries. The chart below is a simulation from the filter coefficients in the firmware, not a measurement of the physical board.
+
+<MediaFrame src="spectrum/filter-response.png" alt={{ en: 'Four overlapping simulated filter responses from firmware coefficients, with bass, low-mid, mid and high ranges' }} width="wide" frame="screen"
+  caption={{ en: 'Filter response from the project presentation. The graph is a coefficient-based simulation, not measured hardware output. Labels on the original slide are in Thai.' }} source={{ en: 'Course presentation · source: sound_meter.c' }} />
+
+<AttributionBlock rows={[
+  { who: 'me', did: { en: 'Wrote the firmware and PC viewer code for the two-person project, including sampling and DMA flow, filter and meter logic, LED modes, calibration, serial diagnostics and the viewer.' } },
+  { who: 'team', did: { en: 'Two-person coursework project. Hardware assembly and overall demonstration were team work.' } },
+  { who: 'upstream', did: { en: 'STM32 Nucleo-F411RE, STEO Training Shield and MAX9814 analog microphone.' } }
+]} />
+
+<OutcomeBlock outcome={{ en: 'A standalone four-band LED meter with an optional PC diagnostic viewer.' }}
+  current={{ en: 'The earlier firmware was flashed and exercised on the board. The October code refactor passed ARM build and host tests; the refactored binary was not independently flashed during that check.' }} />

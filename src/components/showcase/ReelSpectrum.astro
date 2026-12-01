@@ -1,0 +1,15 @@
+---
+/**
+ * @component ReelSpectrum
+ * @group showcase
+ * @summary The Spectrum Meter reel panel uses a functional frequency map instead of invented measurements.
+ * @use Once inside WorkReel.
+ * @avoid Adding fake levels, waveform data, or a generic dashboard skin.
+ * @behavior The shared ReelPanel handles opening the project and hover aim.
+ * @example
+ * <ReelSpectrum />
+ */
+import ReelPanel from './ReelPanel.astro';
+import SpectrumSignal from '../project/SpectrumSignal.astro';
+---
+<ReelPanel work="spectrum" aim><SpectrumSignal /></ReelPanel>

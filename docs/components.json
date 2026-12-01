@@ -2763,6 +2763,18 @@
   ]
  },
  {
+  "name": "SpectrumSignal",
+  "group": "project",
+  "file": "src/components/project/SpectrumSignal.astro",
+  "component": "SpectrumSignal",
+  "summary": "A functional map of the Sound Spectrum Meter's four filter and LED bands, with their actual frequency labels and signal path.",
+  "use": "On the Spectrum work page and Work reel.",
+  "avoid": "Treating the colored lines as measured levels or a live reading; they only mark the configured band ranges.",
+  "behavior": "Static and responsive. Text and rule colors follow the site's light and dark contexts.",
+  "example": "<SpectrumSignal />",
+  "props": []
+ },
+ {
   "name": "WorkNav",
   "group": "project",
   "file": "src/components/project/WorkNav.astro",
@@ -3153,6 +3165,18 @@
   "avoid": "Inventing a usage number.",
   "behavior": "Static.",
   "example": "<ReelPrep />",
+  "props": []
+ },
+ {
+  "name": "ReelSpectrum",
+  "group": "showcase",
+  "file": "src/components/showcase/ReelSpectrum.astro",
+  "component": "ReelSpectrum",
+  "summary": "The Spectrum Meter reel panel uses a functional frequency map instead of invented measurements.",
+  "use": "Once inside WorkReel.",
+  "avoid": "Adding fake levels, waveform data, or a generic dashboard skin.",
+  "behavior": "The shared ReelPanel handles opening the project and hover aim.",
+  "example": "<ReelSpectrum />",
   "props": []
  },
  {
