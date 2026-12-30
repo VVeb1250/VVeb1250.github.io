@@ -1,0 +1,83 @@
+---
+/**
+ * /game — the games that can be played here, each under its own address (/game/<id>/). Not Astro pages: Watercolour
+ * Road is committed in public/game/, Perfect Fried Egg is copied in from its repo (scripts/fetch-games.mjs).
+ * Text comes from each game's YAML. Links to a game reload the page (data-astro-reload): a game is a document of its own.
+ */
+import { Image } from 'astro:assets';
+import PageShell from '../../../layouts/PageShell.astro';
+import GoLink from '../../../components/primitives/GoLink.astro';
+import ExternalLink from '../../../components/primitives/ExternalLink.astro';
+import AttributionBlock from '../../../components/blocks/AttributionBlock.astro';
+import { localePaths, langOf, tx, type L } from '../../../lib/i18n';
+import { img, lqStyle } from '../../../lib/media';
+import { work } from '../../../lib/works';
+import type { Actor } from '../../../lib/vocab';
+
+export const getStaticPaths = () => localePaths();
+const lang = langOf(Astro.url);
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const T = { en: 'Games', th: 'เกม', ja: 'ゲーム' };
+type Game = { id: string; at: string; pic: string; alt: L; who: { who: Actor; did: L }[] };
+const LIST: Game[] = [
+  { id: 'watercolour', at: `game/watercolour-road/?lang=${lang}`, pic: 'watercolour/village.webp',
+    alt: { en: 'A covered horse cart on a dirt road through a watercolour village', th: 'รถม้ามีหลังคาบนทางดินผ่านหมู่บ้านสีน้ำ', ja: '水彩の村の土の道を進む幌馬車' },
+    who: [
+      { who: 'me', did: { en: 'The idea and direction: the journey, the watercolour look, the sound. I tested each version and chose what stayed.', th: 'คิดไอเดียและกำหนดทิศทาง ทั้งการเดินทาง ภาพสีน้ำ และเสียง ลองเล่นทุกรอบแล้วเลือกว่าจะเก็บอะไรไว้', ja: 'アイデアと方向性（旅、水彩の見た目、音）。各バージョンを試し、残すものを決めました。' } },
+      { who: 'ai', did: { en: 'Wrote the code and built the scenery, people and animals, under my direction.', th: 'เขียนโค้ด และสร้างฉาก คน กับสัตว์ ตามที่ผมกำกับ', ja: '指示のもとで、コード、風景、人や動物を制作。' } }
+    ] },
+  { id: 'friedegg', at: 'game/perfect-fried-egg/', pic: 'friedegg/pan.webp',
+    alt: { en: 'An egg in a frying pan, watched by three judges', th: 'ไข่ในกระทะ มีกรรมการสามคนนั่งมอง', ja: 'フライパンの卵を見つめる3人の審査員' },
+    who: [
+      { who: 'me', did: { en: 'The idea, the rules, the joke, and what counted as done.', th: 'คิดไอเดีย กติกา มุก และตัดสินว่าแบบไหนถึงเรียกว่าเสร็จ', ja: 'アイデア、ルール、笑いどころ、完成の判断。' } },
+      { who: 'ai', did: { en: 'Wrote the code, under my direction.', th: 'เขียนโค้ดตามที่ผมกำกับ', ja: '指示のもとでコードを制作。' } }
+    ] }
+];
+const games = await Promise.all(LIST.map(async (g) => {
+  const m = img(g.pic);
+  return { ...g, m, lq: await lqStyle(m), d: (await work(g.id)).data };
+}));
+---
+<PageShell title={tx(T, lang)} nav="game" cat="game" description="Two browser games by Teethawat Kumying: Watercolour Road and Perfect Fried Egg.">
+  <div class="wrap">
+    <header class="top" data-mark={tx(T, lang)}>
+      <h1 class="disp" data-mark-trigger>{tx(T, lang)}<span class="cnt num">[{String(games.length).padStart(2, '0')}]</span></h1>
+    </header>
+    {games.map((g, i) => (
+      <section class="g" id={g.id} data-cat="game">
+        <a class="g-pic" href={base + g.at} data-astro-reload tabindex="-1" aria-hidden="true">
+          <Image src={g.m} alt={tx(g.alt, lang)} style={g.lq} data-lq widths={[480, 800, 1200, 1600]} sizes="(max-width: 900px) 92vw, 60vw" loading={i ? 'lazy' : 'eager'} />
+        </a>
+        <div class="g-text">
+          <h2 class="disp">{g.d.title}</h2>
+          <p>{tx(g.d.line, lang)}</p>
+          {g.d.fact && <p class="g-fact">{tx(g.d.fact, lang)}</p>}
+          <p class="g-links">
+            <a class="g-play" href={base + g.at} data-astro-reload aria-label={`${tx({ en: 'Play', th: 'เล่น', ja: '遊ぶ' }, lang)} ${g.d.title}`}><GoLink label={{ en: 'Play', th: 'เล่น', ja: '遊ぶ' }} /></a>
+            {g.d.links.map((l) => <ExternalLink href={l.url} bare>{l.label}</ExternalLink>)}
+          </p>
+          <AttributionBlock rows={g.who} />
+        </div>
+      </section>
+    ))}
+  </div>
+</PageShell>
+
+<style>
+  .top { padding-block: clamp(40px, 6vw, 88px) clamp(32px, 4vw, 56px); }
+  h1 { font-size: clamp(72px, 13vw, 200px); line-height: 0.84; letter-spacing: -0.02em; display: flex; align-items: flex-start; gap: 0.08em; }
+  :global(:root[lang='th']) h1 { font-size: clamp(64px, 10vw, 152px); line-height: 1.1; white-space: nowrap; }
+  :global(:root[lang='ja']) h1 { font-size: clamp(64px, 11vw, 168px); line-height: 1.05; white-space: nowrap; }
+  .cnt { white-space: nowrap; font: 500 clamp(14px, 1.3vw, 18px)/1 var(--f-mono); letter-spacing: 0.04em; color: var(--ink3); margin-top: 0.4em; }
+  .g { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 24px clamp(28px, 4vw, 64px); align-items: start; border-top: 1px solid var(--ink); padding-block: clamp(20px, 2.4vw, 32px) clamp(48px, 7vw, 104px); scroll-margin-top: 72px; }
+  .g-pic { display: block; }
+  .g-pic :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--rule); transition: border-color var(--t-cursor); }
+  .g-pic:hover :global(img) { border-color: var(--ctxs); }
+  .g-text { display: grid; gap: 16px; }
+  h2 { font-size: clamp(36px, 4vw, 60px); line-height: 1; }
+  .g-text > p { color: var(--ink2); font-size: 17px; text-wrap: pretty; }
+  .g-text > .g-fact { font: 500 12px/1.5 var(--f-mono); color: var(--ctxs); }
+  .g-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+  .g-play { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+  @media (max-width: 900px) { .g { grid-template-columns: minmax(0, 1fr); } }
+</style>

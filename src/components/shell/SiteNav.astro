@@ -15,7 +15,7 @@ import LanguageToggle from './LanguageToggle.astro';
 import ThemeToggle from './ThemeToggle.astro';
 
 export interface Props {
-  /** Key of the active nav item: 'work' | 'about' | 'timeline' (see NAV in src/lib/site.ts). Home has none: the name mark is its link. */
+  /** Key of the active nav item: 'work' | 'game' | 'about' | 'timeline' (see NAV in src/lib/site.ts). Home has none: the name mark is its link. */
   current?: string;
 }
 const { current } = Astro.props;

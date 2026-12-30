@@ -3030,7 +3030,7 @@
     "name": "current",
     "optional": true,
     "type": "string",
-    "doc": "Key of the active nav item: 'work' | 'about' | 'timeline' (see NAV in src/lib/site.ts). Home has none: the name mark is its link."
+    "doc": "Key of the active nav item: 'work' | 'game' | 'about' | 'timeline' (see NAV in src/lib/site.ts). Home has none: the name mark is its link."
    }
   ]
  },
@@ -3083,18 +3083,6 @@
   "props": []
  },
  {
-  "name": "ReelMemory",
-  "group": "showcase",
-  "file": "src/components/showcase/ReelMemory.astro",
-  "component": "ReelMemory",
-  "summary": "Memory Base on the Work reel: still an experiment — the system sketch (labelled a sketch) and where it stands, with a way to the notes.",
-  "use": "Inside WorkReel, once. The sketch is MEMORY_SKETCH in src/lib/facts.ts, shared with the notes page.",
-  "avoid": "Presenting the sketch as the final architecture or as a result; any superiority claim.",
-  "behavior": "Static; the diagram scrolls sideways inside itself on narrow screens (FlowDiagram).",
-  "example": "<ReelMemory />",
-  "props": []
- },
- {
   "name": "ReelMSU",
   "group": "showcase",
   "file": "src/components/showcase/ReelMSU.astro",
@@ -3104,6 +3092,18 @@
   "avoid": "Making the win the reason for its place; naming parts the team decided together as his (the product and OCR architecture were team decisions).",
   "behavior": "Static. The word scales with its column (container units), so it never runs into the next panel.",
   "example": "<ReelMSU />",
+  "props": []
+ },
+ {
+  "name": "ReelMemory",
+  "group": "showcase",
+  "file": "src/components/showcase/ReelMemory.astro",
+  "component": "ReelMemory",
+  "summary": "Memory Base on the Work reel: still an experiment — the system sketch (labelled a sketch) and where it stands, with a way to the notes.",
+  "use": "Inside WorkReel, once. The sketch is MEMORY_SKETCH in src/lib/facts.ts, shared with the notes page.",
+  "avoid": "Presenting the sketch as the final architecture or as a result; any superiority claim.",
+  "behavior": "Static; the diagram scrolls sideways inside itself on narrow screens (FlowDiagram).",
+  "example": "<ReelMemory />",
   "props": []
  },
  {

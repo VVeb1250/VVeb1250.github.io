@@ -1,0 +1,17 @@
+# Played at /game/watercolour-road/ (files in public/game/watercolour-road/); shown on /game/.
+title: Watercolour Road
+cat: game
+year: 2026
+date: "2026-12"
+type: WEB GAME · THREE.JS
+opens: /game/#watercolour
+line:
+  en: A slow horse-cart ride through painted countryside. Ride, stop, look around, draw what you see.
+  th: เกมนั่งรถม้าไปเรื่อยๆ ผ่านธรรมชาติสีน้ำ แวะพัก เดินดูรอบๆ และวาดสิ่งที่เห็นได้
+  ja: 水彩の風景の中を馬車でゆっくり旅するゲーム。休んで、歩いて、見たものを描けます。
+fact:
+  en: Plays in the browser · English, Japanese, Chinese, Thai
+  th: เล่นบนเบราว์เซอร์ · อังกฤษ ญี่ปุ่น จีน ไทย
+  ja: ブラウザで遊べる · 英語・日本語・中国語・タイ語
+tags: [solo]
+sources: ["Owner, 2026-12-31", "public/game/watercolour-road"]

@@ -16,7 +16,7 @@
 - **Lists** — [ArchiveList](#archivelist), [ArchiveRow](#archiverow), [EvidenceRow](#evidencerow), [LabItem](#labitem), [MilestoneItem](#milestoneitem), [RelatedWork](#relatedwork), [TimelineList](#timelinelist), [TimelineRow](#timelinerow), [TrailRow](#trailrow)
 - **Project page** — [NextWork](#nextwork), [PRCard](#prcard), [ProjectContext](#projectcontext), [ProjectHeader](#projectheader), [RefBoard](#refboard), [SpectrumSignal](#spectrumsignal), [WorkNav](#worknav)
 - **Home compositions** — [ContactCard](#contactcard), [HomeCover](#homecover), [IntroHero](#introhero), [NowBar](#nowbar), [OSSFeature](#ossfeature), [PatternLines](#patternlines), [SelectedWork](#selectedwork), [VajaFeature](#vajafeature), [Z80Feature](#z80feature)
-- **Work showcase** — [WorkReel](#workreel), [ComboEntries](#comboentries), [ReelCombo](#reelcombo), [ReelDrawing](#reeldrawing), [ReelMemory](#reelmemory), [ReelMSU](#reelmsu), [ReelOSS](#reeloss), [ReelPanel](#reelpanel), [ReelPrep](#reelprep), [ReelSpectrum](#reelspectrum), [ReelVaja](#reelvaja), [ReelWhipUI](#reelwhipui), [ReelYASM](#reelyasm), [ReelZ80](#reelz80)
+- **Work showcase** — [WorkReel](#workreel), [ComboEntries](#comboentries), [ReelCombo](#reelcombo), [ReelDrawing](#reeldrawing), [ReelMSU](#reelmsu), [ReelMemory](#reelmemory), [ReelOSS](#reeloss), [ReelPanel](#reelpanel), [ReelPrep](#reelprep), [ReelSpectrum](#reelspectrum), [ReelVaja](#reelvaja), [ReelWhipUI](#reelwhipui), [ReelYASM](#reelyasm), [ReelZ80](#reelz80)
 
 ---
 
@@ -173,7 +173,7 @@ Thin sticky header: name mark (the first name, which turns into the owner's hand
 
 | prop | type | notes |
 |---|---|---|
-| `current` | `string` | Key of the active nav item: 'work' \| 'about' \| 'timeline' (see NAV in src/lib/site.ts). Home has none: the name mark is its link. |
+| `current` | `string` | Key of the active nav item: 'work' \| 'game' \| 'about' \| 'timeline' (see NAV in src/lib/site.ts). Home has none: the name mark is its link. |
 
 ```astro
 <SiteNav current="work" />

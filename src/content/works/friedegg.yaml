@@ -1,0 +1,19 @@
+# Source: github.com/VVeb1250/perfect-fried-egg; copied to /game/perfect-fried-egg/ by scripts/fetch-games.mjs; shown on /game/.
+title: Perfect Fried Egg
+cat: game
+year: 2026
+date: "2026-12"
+type: WEB GAME · THREE.JS
+opens: /game/#friedegg
+line:
+  en: Tilt and spin a pan to fry the perfect egg in 60 seconds, then three judges measure it far too seriously.
+  th: เอียงและหมุนกระทะ ทอดไข่ดาวให้เป๊ะที่สุดใน 60 วินาที แล้วให้กรรมการสามคนวัดอย่างจริงจังเกินเหตุ
+  ja: フライパンを傾けて回し、60秒で完璧な目玉焼きを焼くゲーム。そのあと審査員3人が大まじめに測ります。
+fact:
+  en: Plays in the browser · in Thai
+  th: เล่นบนเบราว์เซอร์ · ภาษาไทย
+  ja: ブラウザで遊べる · タイ語
+links:
+  - { kind: github, url: "https://github.com/VVeb1250/perfect-fried-egg", label: GitHub }
+tags: [solo]
+sources: ["GitHub repo README, checked 2026-12-31", "Owner, 2026-12-19 to 2026-12-22"]

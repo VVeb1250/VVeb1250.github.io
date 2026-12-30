@@ -23,6 +23,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Copy in the games that live in their own repos (public/game/<id>/, not committed here)
+        run: node scripts/fetch-games.mjs
       - name: Install, build (npm run build → tokens/docs are committed, the build only reads them) and upload
         uses: withastro/action@v6
         with:

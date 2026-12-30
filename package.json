@@ -11,6 +11,7 @@
     "tokens": "node scripts/gen-tokens.mjs",
     "docs": "node scripts/gen-docs.mjs",
     "textures": "node scripts/gen-tokens.mjs && node scripts/gen-textures.mjs",
+    "games": "node scripts/fetch-games.mjs",
     "media": "node scripts/import-media.mjs"
   },
   "dependencies": {

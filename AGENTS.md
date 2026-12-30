@@ -69,7 +69,9 @@ src/
                  IntroHero, NowBar, PatternLines (kit only now)
   layouts/       PageShell.astro (every page), WorkPage.astro (frame around a work story)
   pages/[...locale]/  one file renders EN/TH/JA: index (Home), work/index (Work showcase), work/[slug], timeline/index (everything
-                      by year), timeline/[slug] (competition / teaching pages), about, kit
+                      by year), timeline/[slug] (competition / teaching pages), about, kit,
+                      game/index (the games; each is played at /game/<id>/ from public/game/, not an Astro page — a game with its own
+                      repo is copied in by scripts/fetch-games.mjs, `npm run games` locally)
                       (retired: /lab → /work/, /archive → /timeline/ — astro.config `redirects`)
   lib/           i18n (tx, t, href), vocab (closed lists: kinds, statuses, plates, recipes…), site (name, nav, SHOWCASE, WORK_ORDER),
                  facts (facts shown on more than one page: OSS refs, the Memory Base sketch, MSU — edit once),

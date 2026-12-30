@@ -22,9 +22,10 @@ export const SITE = {
   instagram: { label: 'Instagram', url: 'https://www.instagram.com/web_1250/', note: 'web_1250' }
 } as const;
 
-/** Main navigation: WORK · ABOUT · TIMELINE. The name mark goes Home. `href` is locale-free; components add the /th or /ja prefix. */
+/** Main navigation: WORK · GAMES · ABOUT · TIMELINE. The name mark goes Home. `href` is locale-free; components add the /th or /ja prefix. */
 export const NAV: { key: string; label: L; href: string }[] = [
   { key: 'work', label: { en: 'Work', th: 'ผลงาน', ja: '作品' }, href: '/work/' },
+  { key: 'game', label: { en: 'Games', th: 'เกม', ja: 'ゲーム' }, href: '/game/' },
   { key: 'about', label: { en: 'About', th: 'เกี่ยวกับ', ja: '概要' }, href: '/about/' },
   { key: 'timeline', label: { en: 'Timeline', th: 'ไทม์ไลน์', ja: '年表' }, href: '/timeline/' }
 ];

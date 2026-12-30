@@ -19,3 +19,6 @@ Thumbs.db
 .deepeval/
 Claude outputs/
 .claude/
+
+# copied in by scripts/fetch-games.mjs (the game's own repo is the source)
+/public/game/perfect-fried-egg/
